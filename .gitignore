@@ -1,0 +1,7 @@
+*.zip
+*.CAP
+*.cap
+!release/README.md
+.DS_Store
+Thumbs.db
+
