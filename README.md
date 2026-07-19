@@ -19,6 +19,19 @@ An unofficial BIOS modification that exposes the existing **FCH Spread Spectrum*
 > [!CAUTION]
 > Modified firmware can make your motherboard unbootable. Use this release only on the exact board named below, verify the checksum, and prepare a recovery path before flashing. ASUS states that BIOS 3854 cannot be rolled back to earlier BIOS versions.
 
+## Install with USB BIOS FlashBack
+
+1. Confirm the board is exactly **ROG STRIX B650E-I GAMING WIFI**.
+2. Save your BIOS settings and retain any BitLocker or device-encryption recovery key.
+3. Download and extract `ROG-STRIX-B650E-I-Softhe-3854.zip` from the release page.
+4. Verify the CAP checksum shown above.
+5. Run `BIOSRenamer.exe`; it should create `SB650EI.CAP`.
+6. Format a USB drive as FAT32/MBR and copy `SB650EI.CAP` to its root.
+7. Follow the motherboard manual's USB BIOS FlashBack procedure and wait until the indicator has completely stopped.
+8. Load optimized defaults after the first successful boot, then restore tuning settings gradually.
+
+Do not use EZ Flash or an operating-system flash utility for this modified capsule. If the system does not POST, clear CMOS and use USB BIOS FlashBack to restore current official ASUS firmware for this exact board.
+
 ## Release
 
 | | |
@@ -59,19 +72,6 @@ sha256sum ROG-STRIX-B650E-I-Softhe-3854.CAP
 ```
 
 Stop if the digest or file size differs.
-
-## Install with USB BIOS FlashBack
-
-1. Confirm the board is exactly **ROG STRIX B650E-I GAMING WIFI**.
-2. Save your BIOS settings and retain any BitLocker or device-encryption recovery key.
-3. Download and extract `ROG-STRIX-B650E-I-Softhe-3854.zip` from the release page.
-4. Verify the CAP checksum shown above.
-5. Run `BIOSRenamer.exe`; it should create `SB650EI.CAP`.
-6. Format a USB drive as FAT32/MBR and copy `SB650EI.CAP` to its root.
-7. Follow the motherboard manual's USB BIOS FlashBack procedure and wait until the indicator has completely stopped.
-8. Load optimized defaults after the first successful boot, then restore tuning settings gradually.
-
-Do not use EZ Flash or an operating-system flash utility for this modified capsule. If the system does not POST, clear CMOS and use USB BIOS FlashBack to restore current official ASUS firmware for this exact board.
 
 ## Modification scope
 
