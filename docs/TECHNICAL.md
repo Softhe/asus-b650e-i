@@ -4,11 +4,15 @@
 
 - Board target: ASUS ROG Strix B650E-I Gaming WiFi.
 - Vendor base: BIOS 3854.
+- Vendor release date: 2026-04-23.
+- Vendor base AGESA: ComboAM5 PI 1.3.0.1.
 - Release: `3854-r1`.
 - Final capsule: `FINAL_3854_ACTIVE_RPL_FCH_SPREAD_UNLOCK.CAP`.
 - Size: `0x02001000` (`33,558,528`) bytes.
 - SHA-256: `E40F62DBE00AE8C15DBCD2D1A06581BFB22ED69190818774C9C9EC3C5495E672`.
 - Capsule structure: AMI Aptio signed capsule containing a `0x02000000`-byte UEFI image, as decoded by UEFITool.
+
+ASUS lists two notable constraints for the stock base: BIOS 3854 cannot be rolled back to an earlier version, and ECC-UDIMM speed is limited to 5200 MT/s with Ryzen 9000-series CPUs beginning with AGESA ComboAM5 PI 1.3.0.0. See the [official BIOS support page](https://www.asus.com/supportonly/rog%20strix%20b650e-i%20gaming%20wifi/helpdesk_bios/) for the vendor changelog and stock-download checksum.
 
 ## Modification scope
 
@@ -48,4 +52,3 @@ The repository documents the result and its checksum, but `3854-r1` is not yet b
 ## Tools and third-party material
 
 Research used UEFITool/UEFIExtract, IFRExtractor, and a UEFI-Editor-style workflow. Those programs and ASUS/AMD firmware remain under their respective owners' terms and are not covered by this repository's MIT license.
-

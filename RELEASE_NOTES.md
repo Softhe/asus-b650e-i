@@ -2,6 +2,8 @@
 
 This is the first public release for the ASUS ROG Strix B650E-I Gaming WiFi, based on ASUS BIOS 3854.
 
+The ASUS base was released on 2026-04-23 with AGESA ComboAM5 PI 1.3.0.1. ASUS states that this base cannot be rolled back to earlier BIOS versions; see the [official support entry](https://www.asus.com/supportonly/rog%20strix%20b650e-i%20gaming%20wifi/helpdesk_bios/).
+
 ## Change
 
 - Exposes the existing FCH Spread Spectrum control in the active RPL/AMD CBS firmware form.

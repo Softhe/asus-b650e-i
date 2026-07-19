@@ -10,24 +10,29 @@ Do not flash unless all of these are true:
 - You have saved important data and recorded current BIOS settings.
 - You possess the recovery key for BitLocker or other device encryption and have suspended protection where appropriate.
 - You understand that recovery may require clearing CMOS, FlashBack, or an external SPI programmer.
+- You accept ASUS's warning that the 3854 base cannot be rolled back to an earlier BIOS version.
 
 Remove overclocks first. Boot the current firmware, load optimized defaults, save, shut down, and then prepare the USB drive.
+
+Read the [official ASUS BIOS 3854 entry](https://www.asus.com/supportonly/rog%20strix%20b650e-i%20gaming%20wifi/helpdesk_bios/) for base-firmware notes and restrictions before continuing.
 
 ## Verify the download
 
 Place the CAP and `SHA256SUMS` in one directory.
 
-PowerShell:
+PowerShell (compare the output with the expected digest below):
 
 ```powershell
-.\scripts\verify-checksum.ps1 -File .\FINAL_3854_ACTIVE_RPL_FCH_SPREAD_UNLOCK.CAP -ChecksumFile .\SHA256SUMS
+(Get-FileHash .\FINAL_3854_ACTIVE_RPL_FCH_SPREAD_UNLOCK.CAP -Algorithm SHA256).Hash
 ```
 
 Linux/macOS/Git Bash:
 
 ```bash
-./scripts/verify-checksum.sh ./FINAL_3854_ACTIVE_RPL_FCH_SPREAD_UNLOCK.CAP ./SHA256SUMS
+sha256sum -c SHA256SUMS
 ```
+
+If you cloned the repository, `scripts/verify-checksum.ps1` and `scripts/verify-checksum.sh` provide an explicit expected-versus-actual check.
 
 Expected SHA-256 for `3854-r1`:
 
@@ -58,4 +63,3 @@ LED behavior and timing can vary. Treat rapid or solid error indication as a fai
 6. Re-enable or resume device encryption after confirming stable boots and retaining the recovery key.
 
 Record the result using the compatibility template in [TESTING.md](TESTING.md).
-

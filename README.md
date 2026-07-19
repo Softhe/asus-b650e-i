@@ -27,11 +27,14 @@ An unofficial firmware modification that exposes the existing
 | :--- | :--- |
 | **Target** | ASUS ROG Strix B650E-I Gaming WiFi |
 | **Base** | ASUS BIOS 3854 |
+| **Vendor release** | 2026-04-23 · AGESA ComboAM5 PI 1.3.0.1 |
 | **Version** | `3854-r1` |
 | **Change** | Exposes Active RPL/AMD CBS → FCH Spread Spectrum |
 | **Status** | FlashBack, POST, setup, and normal operation tested |
 
 This is a focused menu-visibility change. It does **not** update AGESA, microcode, PSP firmware, option ROMs, or hardware support. Broader experimental builds are not included.
+
+ASUS states that stock BIOS 3854 cannot be rolled back to earlier versions. It also limits ECC-UDIMM memory to 5200 MT/s with Ryzen 9000-series CPUs. Review the [official ASUS release entry](https://www.asus.com/supportonly/rog%20strix%20b650e-i%20gaming%20wifi/helpdesk_bios/) before proceeding; those base-firmware constraints also apply to this modification.
 
 ## Verify before flashing
 
@@ -42,21 +45,19 @@ SHA-256  E40F62DBE00AE8C15DBCD2D1A06581BFB22ED69190818774C9C9EC3C5495E672
 Method   USB BIOS FlashBack
 ```
 
-PowerShell:
+Download the CAP and `SHA256SUMS` assets into the same directory. PowerShell:
 
 ```powershell
-.\scripts\verify-checksum.ps1 `
-  -File .\FINAL_3854_ACTIVE_RPL_FCH_SPREAD_UNLOCK.CAP `
-  -ChecksumFile .\SHA256SUMS
+(Get-FileHash .\FINAL_3854_ACTIVE_RPL_FCH_SPREAD_UNLOCK.CAP -Algorithm SHA256).Hash
 ```
 
 Linux, macOS, or Git Bash:
 
 ```bash
-./scripts/verify-checksum.sh \
-  ./FINAL_3854_ACTIVE_RPL_FCH_SPREAD_UNLOCK.CAP \
-  ./SHA256SUMS
+sha256sum -c SHA256SUMS
 ```
+
+The repository also includes cross-platform [verification helpers](scripts/) for an explicit expected-versus-actual check.
 
 ## Install
 
