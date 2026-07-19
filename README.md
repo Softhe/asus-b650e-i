@@ -6,15 +6,16 @@
 
 ### FCH Spread Spectrum unlock for the ASUS ROG Strix B650E-I Gaming WiFi
 
-[![Release](https://img.shields.io/badge/release-3854--r1-c83535?style=flat-square)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-3854--r1-c83535?style=flat-square)](https://github.com/Softhe/asus-b650e-i-bios-3854/releases/tag/3854-r1)
 [![Base BIOS](https://img.shields.io/badge/base_BIOS-3854-30363d?style=flat-square)](docs/TECHNICAL.md)
 [![Hardware tested](https://img.shields.io/badge/hardware-tested-238636?style=flat-square)](docs/TESTING.md)
+[![Documentation checks](https://github.com/Softhe/asus-b650e-i-bios-3854/actions/workflows/docs.yml/badge.svg)](https://github.com/Softhe/asus-b650e-i-bios-3854/actions/workflows/docs.yml)
 [![License: MIT](https://img.shields.io/badge/docs_%26_scripts-MIT-30363d?style=flat-square)](LICENSE)
 
 An unofficial firmware modification that exposes the existing
 **FCH Spread Spectrum** control in the active AMD CBS/RPL setup form.
 
-[Install](docs/INSTALLATION.md) · [Recover](docs/RECOVERY.md) · [Technical details](docs/TECHNICAL.md) · [History](docs/HISTORY.md) · [Changelog](CHANGELOG.md)
+[Download](https://github.com/Softhe/asus-b650e-i-bios-3854/releases/tag/3854-r1) · [Install](docs/INSTALLATION.md) · [Recover](docs/RECOVERY.md) · [Technical details](docs/TECHNICAL.md) · [History](docs/HISTORY.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
