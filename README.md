@@ -1,100 +1,89 @@
 <div align="center">
 
-![Abstract motherboard and firmware layers](assets/readme-banner.png)
+![ASUS B650E-I firmware layers](assets/readme-banner.png)
 
-# B650E-I BIOS 3854
+# ASUS B650E-I BIOS 3854
 
-### FCH Spread Spectrum unlock for the ASUS ROG Strix B650E-I Gaming WiFi
+### FCH Spread Spectrum unlock for the ROG Strix B650E-I Gaming WiFi
 
 [![Release](https://img.shields.io/badge/release-3854--r1-c83535?style=flat-square)](https://github.com/Softhe/asus-b650e-i-bios-3854/releases/tag/3854-r1)
-[![Base BIOS](https://img.shields.io/badge/base_BIOS-3854-30363d?style=flat-square)](docs/TECHNICAL.md)
-[![Hardware tested](https://img.shields.io/badge/hardware-tested-238636?style=flat-square)](docs/TESTING.md)
-[![Documentation checks](https://github.com/Softhe/asus-b650e-i-bios-3854/actions/workflows/docs.yml/badge.svg)](https://github.com/Softhe/asus-b650e-i-bios-3854/actions/workflows/docs.yml)
-[![License: MIT](https://img.shields.io/badge/docs_%26_scripts-MIT-30363d?style=flat-square)](LICENSE)
+[![Base BIOS](https://img.shields.io/badge/base_BIOS-3854-30363d?style=flat-square)](https://www.asus.com/supportonly/rog%20strix%20b650e-i%20gaming%20wifi/helpdesk_bios/)
+[![Hardware tested](https://img.shields.io/badge/hardware-tested-238636?style=flat-square)](#validation)
 
-An unofficial firmware modification that exposes the existing
-**FCH Spread Spectrum** control in the active AMD CBS/RPL setup form.
+An unofficial BIOS modification that exposes the existing **FCH Spread Spectrum** control in the active AMD CBS/RPL setup form.
 
-[Download](https://github.com/Softhe/asus-b650e-i-bios-3854/releases/tag/3854-r1) · [Install](docs/INSTALLATION.md) · [Recover](docs/RECOVERY.md) · [Technical details](docs/TECHNICAL.md) · [History](docs/HISTORY.md) · [Changelog](CHANGELOG.md)
+**[Download 3854-r1](https://github.com/Softhe/asus-b650e-i-bios-3854/releases/tag/3854-r1)**
 
 </div>
 
 > [!CAUTION]
-> **Modified firmware can make your motherboard unbootable.** Use this only on the exact board named above. Verify the download and prepare a recovery path before flashing. This project is unofficial and not affiliated with ASUS or AMD.
+> Modified firmware can make your motherboard unbootable. Use this release only on the exact board named below, verify the checksum, and prepare a recovery path before flashing. ASUS states that BIOS 3854 cannot be rolled back to earlier BIOS versions.
 
 ## Release
 
 | | |
 | :--- | :--- |
 | **Target** | ASUS ROG Strix B650E-I Gaming WiFi |
-| **Base** | ASUS BIOS 3854 |
-| **Vendor release** | 2026-04-23 · AGESA ComboAM5 PI 1.3.0.1 |
+| **Base** | ASUS BIOS 3854 · AGESA ComboAM5 PI 1.3.0.1 |
 | **Version** | `3854-r1` |
 | **Change** | Exposes Active RPL/AMD CBS → FCH Spread Spectrum |
+| **Flash method** | USB BIOS FlashBack |
 | **Status** | FlashBack, POST, setup, and normal operation tested |
 
-This is a focused menu-visibility change. It does **not** update AGESA, microcode, PSP firmware, option ROMs, or hardware support. Broader experimental builds are not included.
+The release ZIP contains exactly the files needed to prepare the firmware:
 
-ASUS states that stock BIOS 3854 cannot be rolled back to earlier versions. It also limits ECC-UDIMM memory to 5200 MT/s with Ryzen 9000-series CPUs. Review the [official ASUS release entry](https://www.asus.com/supportonly/rog%20strix%20b650e-i%20gaming%20wifi/helpdesk_bios/) before proceeding; those base-firmware constraints also apply to this modification.
+| File | Purpose |
+| :--- | :--- |
+| `ROG-STRIX-B650E-I-Softhe-3854.CAP` | Modified BIOS capsule |
+| `BIOSRenamer.exe` | Official ASUS renaming utility |
+| `ROG-STRIX-B650E-I-GAMING-WIFI-ASUS-3854.CFG` | Configuration used by BIOSRenamer |
 
-## Verify before flashing
+## Verify the firmware
 
 ```text
-File     FINAL_3854_ACTIVE_RPL_FCH_SPREAD_UNLOCK.CAP
+File     ROG-STRIX-B650E-I-Softhe-3854.CAP
 Size     33,558,528 bytes
 SHA-256  E40F62DBE00AE8C15DBCD2D1A06581BFB22ED69190818774C9C9EC3C5495E672
-Method   USB BIOS FlashBack
 ```
 
-Download the CAP and `SHA256SUMS` assets into the same directory. PowerShell:
+PowerShell:
 
 ```powershell
-(Get-FileHash .\FINAL_3854_ACTIVE_RPL_FCH_SPREAD_UNLOCK.CAP -Algorithm SHA256).Hash
+(Get-FileHash .\ROG-STRIX-B650E-I-Softhe-3854.CAP -Algorithm SHA256).Hash
 ```
 
 Linux, macOS, or Git Bash:
 
 ```bash
-sha256sum -c SHA256SUMS
+sha256sum ROG-STRIX-B650E-I-Softhe-3854.CAP
 ```
 
-The repository also includes cross-platform [verification helpers](scripts/) for an explicit expected-versus-actual check.
+Stop if the digest or file size differs.
 
-## Install
+## Install with USB BIOS FlashBack
 
 1. Confirm the board is exactly **ROG STRIX B650E-I GAMING WIFI**.
-2. Save BIOS settings, load safe defaults, and retain any device-encryption recovery key.
-3. Read the full [installation](docs/INSTALLATION.md) and [recovery](docs/RECOVERY.md) guides.
-4. Prepare a FAT32/MBR USB drive and rename the capsule as required by the ASUS manual—conventionally `SB650EI.CAP`.
-5. Use the dedicated USB BIOS FlashBack port and wait for completion.
-6. Load optimized defaults and test at JEDEC settings before restoring EXPO, PBO, or undervolting.
+2. Save your BIOS settings and retain any BitLocker or device-encryption recovery key.
+3. Download and extract `ROG-STRIX-B650E-I-Softhe-3854.zip` from the release page.
+4. Verify the CAP checksum shown above.
+5. Run `BIOSRenamer.exe`; it should create `SB650EI.CAP`.
+6. Format a USB drive as FAT32/MBR and copy `SB650EI.CAP` to its root.
+7. Follow the motherboard manual's USB BIOS FlashBack procedure and wait until the indicator has completely stopped.
+8. Load optimized defaults after the first successful boot, then restore tuning settings gradually.
 
-Avoid EZ Flash and operating-system flash utilities; acceptance of the modified capsule is not established.
+Do not use EZ Flash or an operating-system flash utility for this modified capsule. If the system does not POST, clear CMOS and use USB BIOS FlashBack to restore current official ASUS firmware for this exact board.
 
-## Compatibility
+## Modification scope
 
-| Area | Status |
-| :--- | :---: |
-| Exact B650E-I model | ✅ Tested |
-| Other ASUS B650/B650E boards | ❌ Unsupported |
-| USB BIOS FlashBack | ✅ Recommended |
-| Secure Boot / fTPM | ❔ Not independently verified |
-| Individual hardware combinations | ❔ [Reports welcome](docs/TESTING.md) |
+This is a focused menu-visibility change. It does **not** intentionally replace AGESA, microcode, PSP firmware, option ROMs, or hardware support. Broader experimental menu unlocks and failed candidates are not included.
 
-## Documentation
+## Validation
 
-- [Installation](docs/INSTALLATION.md) — preparation, FlashBack, and first boot
-- [Recovery](docs/RECOVERY.md) — CMOS reset and official firmware restoration
-- [Technical details](docs/TECHNICAL.md) — modification scope and validation
-- [Testing](docs/TESTING.md) — compatibility matrix and report template
-- [History](docs/HISTORY.md) — research timeline and rejected experiments
+The author reports successful USB BIOS FlashBack, POST, setup access, visibility of the FCH Spread Spectrum control, and normal operation. The final capsule was also re-extracted and statically audited. Individual CPU, memory, Secure Boot, fTPM, and peripheral combinations have not been independently validated.
 
-## Notes
+## Disclaimer
 
-- Firmware binaries belong in GitHub Releases, not ordinary Git history.
-- The checksum confirms file identity but is not a cryptographic author signature.
-- Use GitHub Issues for problems or compatibility reports; remove serial numbers, MAC addresses, recovery keys, and board-unique data.
-- The [MIT License](LICENSE) covers only original documentation and scripts—not vendor firmware or third-party tools.
+This project is unofficial and is not affiliated with or endorsed by ASUS or AMD. Vendor firmware and BIOSRenamer remain the property of their respective owners. The checksum confirms file identity; it is not a cryptographic author signature. You assume all risk from flashing modified firmware.
 
 <div align="center">
 
